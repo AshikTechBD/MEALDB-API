@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find meal ideas and recipes with TheMealDB.">
+    <title>Meal Scout — Find your next favorite meal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header shell">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18M18 21V3c-2 1.3-3 3.5-3 6v3h3"/>
+          </svg>
+        </span>
+        Meal Scout
+      </a>
+      <span class="site-label">Recipe search</span>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">What's for dinner?</p>
+        <h1 id="page-title">Find your next <em>favorite meal.</em></h1>
+        <p class="hero-description">Search by meal name to discover recipes from around the world.</p>
+
+        <form class="search-form" id="meal-search" role="search" aria-label="Find a meal">
+          <label class="visually-hidden" for="meal-query">Meal name</label>
+          <input id="meal-query" name="q" type="search" value="chicken" placeholder="Enter a meal name" aria-describedby="search-hint" maxlength="100" required>
+          <button type="submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"/>
+              <path d="m16 16 4 4"/>
+            </svg>
+            Search
+          </button>
+        </form>
+        <p id="search-hint" class="search-hint">Try pizza, salmon, or pasta.</p>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <h2 id="results-title">Search results</h2>
+        <p id="result-status" class="result-status" role="status"></p>
+        <ul id="meal-results" class="meal-grid" role="list"></ul>
+        <noscript><p>Enable JavaScript to search for meals.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      Recipe data and photos from <a href="https://www.themealdb.com/">TheMealDB</a>.
+    </footer>
+
+    <template id="meal-card">
+      <li class="meal-card">
+        <img class="meal-photo" width="480" height="360" alt="" decoding="async">
+        <div class="meal-info">
+          <p class="meal-meta"></p>
+          <h3><a class="meal-link"></a></h3>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
