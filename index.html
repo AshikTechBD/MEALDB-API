@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Find meal ideas and recipes with TheMealDB.">
-    <title>Meal Scout — Find your next favorite meal</title>
+    <meta name="description" content="Find recipes by meal name, ingredient, or category. Explore ingredients, cooking instructions, and recipe videos from TheMealDB.">
+    <meta name="theme-color" content="#f8f5ee">
+    <title>Meal Scout — Find something worth cooking</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
@@ -18,19 +19,34 @@
         </span>
         Meal Scout
       </a>
-      <span class="site-label">Recipe search</span>
+      <a class="site-nav" href="#discover">Explore recipes <span aria-hidden="true">↓</span></a>
     </header>
 
     <main class="shell">
       <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow">What's for dinner?</p>
-        <h1 id="page-title">Find your next <em>favorite meal.</em></h1>
-        <p class="hero-description">Search by meal name to discover recipes from around the world.</p>
+        <div class="hero-art" aria-hidden="true">
+          <img src="https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg" alt="" fetchpriority="high">
+        </div>
+        <p class="eyebrow">The recipe finder</p>
+        <h1 id="page-title">Find something <em>worth cooking.</em></h1>
+        <p class="hero-description">Look up a favorite dish or find something to make with an ingredient you already have.</p>
+      </section>
 
-        <form class="search-form" id="meal-search" role="search" aria-label="Find a meal">
-          <label class="visually-hidden" for="meal-query">Meal name</label>
-          <input id="meal-query" name="q" type="search" value="chicken" placeholder="Enter a meal name" aria-describedby="search-hint" maxlength="100" required>
-          <button type="submit">
+      <section class="search-panel" id="discover" aria-label="Find a meal">
+        <form class="search-form" id="meal-search" role="search" aria-label="Search TheMealDB">
+          <div class="search-mode">
+            <label for="meal-mode">Search by</label>
+            <select id="meal-mode" name="mode">
+              <option value="name">Meal name</option>
+              <option value="ingredient">Main ingredient</option>
+              <option value="category">Category</option>
+            </select>
+          </div>
+          <div>
+            <label for="meal-query" id="meal-query-label">Meal name</label>
+            <input id="meal-query" name="q" type="search" value="chicken" placeholder="Try chicken or pasta" maxlength="100" required>
+          </div>
+          <button class="search-button" type="submit">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="6.5"/>
               <path d="m16 16 4 4"/>
@@ -38,7 +54,13 @@
             Search
           </button>
         </form>
-        <p id="search-hint" class="search-hint">Try pizza, salmon, or pasta.</p>
+        <div class="quick-picks" role="group" aria-label="Suggested searches">
+          <span>Quick picks</span>
+          <button type="button" class="quick-pick" data-mode="name" data-query="Pasta">Pasta</button>
+          <button type="button" class="quick-pick" data-mode="ingredient" data-query="Chicken breast">Chicken breast</button>
+          <button type="button" class="quick-pick" data-mode="category" data-query="Seafood">Seafood</button>
+          <button type="button" class="quick-pick" data-mode="category" data-query="Vegetarian">Vegetarian</button>
+        </div>
       </section>
 
       <section class="results" aria-labelledby="results-title">
@@ -50,15 +72,56 @@
     </main>
 
     <footer class="site-footer shell">
-      Recipe data and photos from <a href="https://www.themealdb.com/">TheMealDB</a>.
+      <span>Recipe data and photos from <a href="https://www.themealdb.com/">TheMealDB</a>.</span>
+      <a href="https://www.themealdb.com/api.php">API documentation <span aria-hidden="true">↗</span></a>
     </footer>
+
+    <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="recipe-title">
+      <div class="recipe-bar">
+        <p class="eyebrow">Recipe details</p>
+        <form method="dialog">
+          <button class="close-recipe" type="submit" aria-label="Close recipe" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="recipe-body">
+        <h2 id="recipe-title"></h2>
+        <p id="recipe-meta" class="recipe-meta" hidden></p>
+        <div class="recipe-links" role="group" aria-label="Recipe resources">
+          <a id="recipe-page" target="_blank" rel="noopener noreferrer">TheMealDB recipe <span aria-hidden="true">↗</span></a>
+          <a id="recipe-video" target="_blank" rel="noopener noreferrer" hidden>Cooking video <span aria-hidden="true">↗</span></a>
+          <a id="recipe-source" target="_blank" rel="noopener noreferrer" hidden>Original recipe <span aria-hidden="true">↗</span></a>
+        </div>
+        <p id="recipe-status" class="recipe-status" role="status"></p>
+        <div id="recipe-content" hidden>
+          <div class="recipe-overview">
+            <img id="recipe-photo" class="recipe-photo" width="480" height="480" alt="">
+            <section class="recipe-pantry" aria-labelledby="ingredients-title">
+              <h3 id="ingredients-title">Ingredients</h3>
+              <ul id="recipe-ingredients" class="ingredients" role="list"></ul>
+              <p id="ingredients-empty" hidden>No ingredients are listed for this meal.</p>
+            </section>
+          </div>
+          <section class="recipe-directions" aria-labelledby="directions-title">
+            <h3 id="directions-title">How to cook</h3>
+            <div id="recipe-instructions"></div>
+          </section>
+        </div>
+      </div>
+    </dialog>
 
     <template id="meal-card">
       <li class="meal-card">
-        <img class="meal-photo" width="480" height="360" alt="" decoding="async">
+        <div class="meal-art">
+          <img class="meal-photo" width="480" height="360" alt="" decoding="async">
+        </div>
         <div class="meal-info">
           <p class="meal-meta"></p>
-          <h3><a class="meal-link"></a></h3>
+          <h3 class="meal-name"></h3>
+          <button type="button" class="meal-open" aria-haspopup="dialog">View recipe <span aria-hidden="true">→</span></button>
         </div>
       </li>
     </template>
